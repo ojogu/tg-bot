@@ -91,45 +91,45 @@ def format_campaign_message(campaign_data):
     plan_name = campaign_data['plan']['name']
     
     # Get full target and compute half of it
-    # target_sol = campaign_data['target_sol']
-    # half_target = target_sol / 2
+    target_sol = campaign_data['target_sol']
+    half_target = target_sol / 2
 
-    # # Use actual raised amount, but display starts from half_target
-    # raised_sol = campaign_data['raised_sol']
+    # Use actual raised amount, but display starts from half_target
+    raised_sol = campaign_data['raised_sol']
 
-    # # For display purposes, we want to show progress starting from halfway
-    # # So the "effective raised" for display is at least half_target
-    # display_raised = max(raised_sol, half_target)
+    # For display purposes, we want to show progress starting from halfway
+    # So the "effective raised" for display is at least half_target
+    display_raised = max(raised_sol, half_target)
 
-    # # Calculate percentage: from half_target (50%) to target_sol (100%)
-    # # When display_raised == half_target → 50%
-    # # When display_raised == target_sol → 100%
-    # progress_from_half = display_raised - half_target
-    # remaining_range = target_sol - half_target
-    # percentage = 50 + (progress_from_half / remaining_range) * 50
+    # Calculate percentage: from half_target (50%) to target_sol (100%)
+    # When display_raised == half_target → 50%
+    # When display_raised == target_sol → 100%
+    progress_from_half = display_raised - half_target
+    remaining_range = target_sol - half_target
+    percentage = 50 + (progress_from_half / remaining_range) * 50
 
-    # # Clamp to a maximum of 100%
-    # percentage = min(percentage, 100)     
+    # Clamp to a maximum of 100%
+    percentage = min(percentage, 100)     
     
-    # 💰 {display_raised} of {target_sol} SOL [{percentage:.2f}%]
+    # 💰 {raised_sol} of {target_sol} SOL [{percentage:.2f}%]
     
     #real format 
     # Get target and raised values
-    target_sol = campaign_data['target_sol']
-    raised_sol = campaign_data['raised_sol']
+    # target_sol = campaign_data['target_sol']
+    # raised_sol = campaign_data['raised_sol']
 
-    # Calculate progress percentage from 0 to 100%
-    percentage = (raised_sol / target_sol * 100) if target_sol > 0 else 0
+    # # Calculate progress percentage from 0 to 100%
+    # percentage = (raised_sol / target_sol * 100) if target_sol > 0 else 0
 
-    # Clamp percentage to 100% max just in case
-    percentage = min(percentage, 100)      
+    # # Clamp percentage to 100% max just in case
+    # percentage = min(percentage, 100)      
         
     #time computation
     # Read campaign duration in hours and compute total minutes
     total_minutes = campaign_data['duration_hours'] * 60
 
     # Show timer from 5 minutes less than actual total (e.g. start from 55 instead of 60) -5 
-    display_total = total_minutes 
+    display_total = total_minutes - 5
 
     # Calculate actual time left
     end_time = datetime.fromisoformat(campaign_data['end_time'])
@@ -149,7 +149,8 @@ def format_campaign_message(campaign_data):
     return f"""<b>Chip-in is live for: <a href="{token_link}">{token_display}</a> {service_display} {plan_display}</b>
 
 
-💰 {raised_sol} of {target_sol} SOL [{percentage:.2f}%]
+
+💰 {display_raised} of {target_sol} SOL [{percentage:.2f}%]
 ⏳ {display_minutes_left} of {total_minutes} mins left
 
 <code>{campaign_data['wallet_address']}</code>

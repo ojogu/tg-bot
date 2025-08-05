@@ -30,7 +30,7 @@ import requests
 import requests
 
 TOKEN = config.TELEGRAM_API
-URL = "https://e60d3d67bfbe.ngrok-free.app/webhook"
+URL = "https://bc633c3b086e.ngrok-free.app/webhook"
 
 res = requests.get(f"https://api.telegram.org/bot{TOKEN}/setWebhook?url={URL}")
 print(res.json())
